@@ -1,0 +1,10 @@
+import requests
+
+def download_image(url, filename="image.jpg"):
+    response = requests.get(url)
+    with open(filename, "wb") as f:
+        f.write(response.content)
+    print(f"Image saved as {filename}")
+
+if __name__ == "__main__":
+    download_image("https://picsum.photos/200", "random.jpg")
